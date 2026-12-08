@@ -1,0 +1,43 @@
+version: "3.8"
+
+services:
+  agent-vault-proxy:
+    image: infisical/cli:latest
+    container_name: agent-vault-proxy
+    command: ["agent-vault", "proxy", "--domain", "${INFISICAL_DOMAIN:-http://host.docker.internal:8080}"]
+    environment:
+      INFISICAL_AGENT_VAULT_PROXY_TOKEN: ${INFISICAL_AGENT_VAULT_PROXY_TOKEN}
+      INFISICAL_DOMAIN: ${INFISICAL_DOMAIN:-http://host.docker.internal:8080}
+    ports:
+      - "17323:17323"
+    volumes:
+      - agent-vault-proxy-data:/etc/infisical/agent-vault
+    restart: unless-stopped
+    networks:
+      - agent-net
+
+  agent:
+    build:
+      context: ./agent
+    container_name: demo-agent
+    depends_on:
+      - agent-vault-proxy
+    environment:
+      # Session token only — no real API keys
+      INFISICAL_AGENT_VAULT_SESSION_TOKEN: ${INFISICAL_AGENT_VAULT_SESSION_TOKEN}
+      HTTPS_PROXY: http://x-agent-vault:${INFISICAL_AGENT_VAULT_SESSION_TOKEN}@agent-vault-proxy:17323
+      HTTP_PROXY: http://x-agent-vault:${INFISICAL_AGENT_VAULT_SESSION_TOKEN}@agent-vault-proxy:17323
+      NO_PROXY: localhost,127.0.0.1
+      # Optional: path to CA if you download it
+      # SSL_CERT_FILE: /app/ca.pem
+    networks:
+      - agent-net
+    # Override command if you want a different demo agent
+    command: ["sh", "-c", "echo 'Agent started with proxy only (no real secrets)' && sleep 3600"]
+
+volumes:
+  agent-vault-proxy-data:
+
+networks:
+  agent-net:
+    driver: bridge
