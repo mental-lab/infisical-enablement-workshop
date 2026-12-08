@@ -1,0 +1,30 @@
+name: Infisical Secrets Demo
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write   # Required for OIDC
+  contents: read
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Fetch secrets from Infisical
+        uses: Infisical/secrets-action@v1
+        with:
+          method: oidc
+          identity-id: ${{ vars.INFISICAL_IDENTITY_ID }}   # set this as a repo variable
+          project-slug: ${{ vars.INFISICAL_PROJECT_SLUG }}
+          env-slug: dev
+          # domain: https://app.infisical.com   # or your self-hosted URL
+
+      - name: Use the secrets
+        run: |
+          echo "DATABASE_URL is set: ${DATABASE_URL:+yes}"
+          echo "API_KEY is set: ${API_KEY:+yes}"
+          # In real workflows you would use them for builds, deploys, tests, etc.
