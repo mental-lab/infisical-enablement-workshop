@@ -1,0 +1,11 @@
+{
+  "name": "infisical-sample-app-selfhosted",
+  "version": "1.0.0",
+  "description": "Minimal app that consumes secrets from a self-hosted Infisical instance",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "start:selfhosted": "infisical run --domain http://localhost:8080 --env=dev -- node index.js"
+  },
+  "dependencies": {}
+}
