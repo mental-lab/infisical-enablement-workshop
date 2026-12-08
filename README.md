@@ -30,6 +30,7 @@ Infisical stands out because of:
 | 4. Kubernetes Operator | 15 min | Sync Infisical → native K8s Secrets |
 | 5. Agent Vault | 20 min | AI agents call APIs without ever seeing credentials |
 | 6. Dynamic Secrets / Rotation | 10 min | Short-lived DB credentials |
+| Self-hosting (optional) | 10 min | Spin up full stack with Docker Compose |
 | Q&A / Deep dive | remaining | |
 
 ## Top Use Cases Covered
@@ -39,7 +40,7 @@ Infisical stands out because of:
 3. **Kubernetes** — Operator that keeps K8s Secrets in sync
 4. **AI Agents (Agent Vault)** — Credential proxy so agents never hold real secrets
 5. **Dynamic secrets & rotation** — Short-lived database credentials
-6. **Secret scanning** — Prevent leaks before they hit the repo
+6. **Self-hosting** — Full Docker Compose stack
 
 ## Directory Structure
 
@@ -49,11 +50,13 @@ Infisical stands out because of:
 03-kubernetes/              # Operator CRD examples
 04-agent-vault/             # Agent Vault concepts + sample setup
 05-dynamic-secrets/         # Rotation & dynamic DB credentials
+06-self-hosting/            # Docker Compose for local Infisical
+docs/                       # Agenda, buyer talking points, gaps & objections
 ```
 
 ## Getting Started
 
-1. Sign up at [app.infisical.com](https://app.infisical.com) (or deploy self-hosted)
+1. Sign up at [app.infisical.com](https://app.infisical.com) **or** run the self-hosted stack in `06-self-hosting/`
 2. Create a project and add a few secrets (e.g. `DATABASE_URL`, `API_KEY`)
 3. Follow the modules in order
 
@@ -64,6 +67,7 @@ Infisical stands out because of:
 - Agent Vault: https://infisical.com/docs/documentation/platform/agent-vault/overview
 - Kubernetes Operator: https://infisical.com/docs/integrations/platforms/kubernetes
 - GitHub Actions: https://infisical.com/docs/integrations/cicd/githubactions
+- Self-hosting: https://infisical.com/docs/self-hosting/deployment-options/docker-compose
 
 ---
 
