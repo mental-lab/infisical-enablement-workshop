@@ -1,0 +1,52 @@
+version: "3.8"
+
+services:
+  backend:
+    image: infisical/infisical:latest  # Pin to a specific tag in real demos (e.g. v0.150.0)
+    container_name: infisical-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    ports:
+      - "8080:8080"
+    env_file: .env
+    environment:
+      - NODE_ENV=production
+      - HOST=0.0.0.0
+    networks:
+      - infisical
+
+  db:
+    image: postgres:14-alpine
+    container_name: infisical-db
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    networks:
+      - infisical
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: infisical-redis
+    restart: unless-stopped
+    volumes:
+      - redis_data:/data
+    networks:
+      - infisical
+
+volumes:
+  pg_data:
+  redis_data:
+
+networks:
+  infisical:
+    driver: bridge
