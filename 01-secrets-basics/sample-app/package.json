@@ -1,0 +1,11 @@
+{
+  "name": "infisical-sample-app",
+  "version": "1.0.0",
+  "description": "Minimal app that consumes secrets from Infisical",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "infisical run --env=dev -- node index.js"
+  },
+  "dependencies": {}
+}
